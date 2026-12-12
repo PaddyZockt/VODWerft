@@ -17,7 +17,7 @@
 💬 **Community & Support:** [VOD-Werft-Bereich auf Discord beitreten](https://discord.paddyzockt.fun) (Rolle VOD-Werft in #rollen-wahl auswählen)
 
 
-> **0.1.0-beta.6 · Beta zum Ausprobieren.** Der Windows-Installer ist da und läuft auf Windows 11 mit NVIDIA-Grafikkarte. Er ist noch **nicht digital signiert**, Windows zeigt deshalb eine Warnung (siehe unten). Auf frischen Rechnern ist er noch wenig getestet. Fehler bitte als Issue melden.
+> **0.1.0-beta.7 · Beta zum Ausprobieren.** Der Windows-Installer ist da und läuft auf Windows 11 mit NVIDIA-Grafikkarte. Er ist noch **nicht digital signiert**, Windows zeigt deshalb eine Warnung (siehe unten). Auf frischen Rechnern ist er noch wenig getestet. Fehler bitte als Issue melden.
 
 ## So funktioniert der Ablauf
 

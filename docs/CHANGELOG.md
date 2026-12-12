@@ -4,6 +4,14 @@ Versions follow [SemVer](https://semver.org/): `MAJOR.MINOR.PATCH`. While the nu
 
 Versionen folgen [SemVer](https://semver.org/lang/de/): `MAJOR.MINOR.PATCH`. Solange die Zahl mit `0.` beginnt, kann sich noch etwas ändern. PC und Server müssen dieselbe MAJOR-Version haben, bei `0.x` zusätzlich dieselbe MINOR-Version.
 
+## 0.1.0-beta.7
+
+**English**
+- **Fixed: the setup could not install ffmpeg and uv** on current Windows versions (winget code -1978335107), so VODWerft did not start. Both are now installed for all users. If an earlier installation failed, just run this setup again.
+
+**Deutsch**
+- **Behoben: Das Setup konnte ffmpeg und uv nicht installieren** (winget-Code -1978335107), VODWerft startete dann nicht. Beide werden jetzt für alle Benutzer installiert. Ist eine frühere Installation daran gescheitert, führe einfach dieses Setup noch einmal aus.
+
 ## 0.1.0-beta.6
 
 **English**

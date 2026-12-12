@@ -40,14 +40,26 @@ def valid_game_name(name):
             and not re.fullmatch(r"(?i)(con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\..*)?", name))
 
 
+def winget_ffmpeg():
+    """ffmpeg aus winget, falls es (noch) nicht im PATH steht: für alle Benutzer oder nur für diesen installiert.
+
+    Nötig, weil der Assistent direkt aus dem Setup startet und dann noch den alten PATH hat.
+    """
+    bases = (("PROGRAMFILES", ("WinGet", "Packages")), ("LOCALAPPDATA", ("Microsoft", "WinGet", "Packages")))
+    for variable, parts in bases:
+        root = os.environ.get(variable)
+        if not root:
+            continue
+        hits = sorted(Path(root, *parts).glob("Gyan.FFmpeg*/*/bin/ffmpeg.exe"))
+        if hits:
+            return str(hits[-1])
+    return None
+
+
 def detect_environment():
     """Sucht ffmpeg, Ollama, uv und den Grafikspeicher. Fehlendes bleibt None."""
     found = {"ffmpeg_directory": None, "ollama": None, "uv": None, "vram_mb": None, "gpu": None}
-    ffmpeg = shutil.which("ffmpeg")
-    if not ffmpeg:
-        packages = Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft" / "WinGet" / "Packages"
-        hits = sorted(packages.glob("Gyan.FFmpeg*/*/bin/ffmpeg.exe")) if packages.is_dir() else []
-        ffmpeg = str(hits[-1]) if hits else None
+    ffmpeg = shutil.which("ffmpeg") or winget_ffmpeg()
     if ffmpeg:
         found["ffmpeg_directory"] = str(Path(ffmpeg).parent)
     ollama = shutil.which("ollama")
